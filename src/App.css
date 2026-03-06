@@ -1,0 +1,196 @@
+.app-root {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  height: 100vh;
+  background: #050608;
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.density-map {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #262636;
+  background: radial-gradient(circle at top, #1b1b2f 0, #050608 50%);
+}
+
+.density-map__header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #262636;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.density-map__title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e4e4f0;
+}
+
+.density-map__body {
+  position: relative;
+  flex: 1;
+  padding: 8px 8px 12px;
+  overflow: hidden;
+}
+
+.density-map__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 0, 76, 0.16),
+    rgba(10, 10, 20, 0.8),
+    rgba(0, 255, 135, 0.16)
+  );
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.density-map__levels {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1;
+}
+
+.density-map__row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: flex-start;
+  min-height: 40px;
+}
+
+.density-map__level-label {
+  font-size: 11px;
+  color: #a3a3c2;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.density-map__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.density-chip {
+  border: none;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 15, 30, 0.9);
+  color: #f7f7ff;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+}
+
+.density-chip--bid {
+  background: linear-gradient(90deg, rgba(0, 200, 120, 0.42), rgba(10, 20, 10, 0.9));
+}
+
+.density-chip--ask {
+  background: linear-gradient(90deg, rgba(255, 80, 130, 0.52), rgba(30, 8, 16, 0.96));
+}
+
+.density-chip--new {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.density-chip--long {
+  border-radius: 999px;
+}
+
+.density-chip__exchange {
+  font-weight: 600;
+}
+
+.density-chip__symbol {
+  color: #f5f5ff;
+}
+
+.density-chip__volume {
+  color: #ffd27f;
+}
+
+.density-chip__age {
+  color: #c0c0e0;
+  opacity: 0.7;
+}
+
+.charts-wall {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 10px;
+}
+
+.charts-wall__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 2px 8px;
+}
+
+.charts-wall__title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e4e4f0;
+}
+
+.charts-wall__subtitle {
+  font-size: 11px;
+  color: #a3a3c2;
+}
+
+.charts-wall__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.mini-chart {
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #181824, #050508);
+  border-radius: 6px;
+  border: 1px solid #262636;
+  overflow: hidden;
+}
+
+.mini-chart__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 11px;
+  background: rgba(10, 10, 18, 0.9);
+}
+
+.mini-chart__symbol {
+  font-weight: 600;
+}
+
+.mini-chart__exchange {
+  color: #a3a3c2;
+}
+
+.mini-chart__body {
+  flex: 1;
+  position: relative;
+}
+
+.mini-chart__canvas {
+  position: absolute;
+  inset: 0;
+}
